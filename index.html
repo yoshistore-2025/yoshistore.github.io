@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Calculadora Yoshi Store - ¡Feliz Navidad!</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@400;700&family=Roboto:wght@400;700&display=swap');
+        
+        * {
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(rgba(1, 50, 32, 0.9), rgba(1, 30, 20, 0.9)), url('https://i.imgur.com/L0Kwvq9.jpg') no-repeat center center fixed;
+            background-size: cover;
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            position: relative;
+            padding-bottom: 50px;
+        }
+        
+        /* Copos de nieve */
+        .snowflake {
+            position: fixed;
+            top: -10px;
+            color: white;
+            font-size: 1em;
+            text-shadow: 0 0 5px #87CEEB;
+            animation: snowfall linear infinite;
+            z-index: 0;
+            pointer-events: none;
+        }
+        
+        @keyframes snowfall {
+            0% {
+                transform: translateY(-10px) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        /* Guirnaldas navideñas */
+        .garland {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 40px;
+            background-image: repeating-linear-gradient(
+                45deg,
+                transparent,
+                transparent 10px,
+                #FF0000 10px,
+                #FF0000 20px,
+                transparent 20px,
+                transparent 30px,
+                #FFFFFF 30px,
+                #FFFFFF 40px,
+                transparent 40px,
+                transparent 50px,
+                #1E792C 50px,
+                #1E792C 60px
+            );
+            z-index: 999;
+            pointer-events: none;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 500px;
+            background-color: rgba(0, 40, 20, 0.85);
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 0 30px rgba(255, 0, 0, 0.7);
+            border: 3px solid #FFD700;
+            position: relative;
+            margin: 20px 0;
+            z-index: 1;
+            overflow: hidden;
+        }
+        
+        .container::before {
+            content: "";
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            right: -10px;
+            bottom: -10px;
+            background: linear-gradient(45deg, #FF0000, #FFFFFF, #1E792C);
+            z-index: -1;
+            border-radius: 20px;
+            opacity: 0.2;
+        }
+        
+        /* Adornos de esquina */
+        .corner-decoration {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            z-index: 2;
+        }
+        
+        .corner-tl {
+            top: 5px;
+            left: 5px;
+            border-top: 3px solid #FF0000;
+            border-left: 3px solid #FF0000;
+        }
+        
+        .corner-tr {
+            top: 5px;
+            right: 5px;
+            border-top: 3px solid #FF0000;
+            border-right: 3px solid #FF0000;
+        }
+        
+        .corner-bl {
+            bottom: 5px;
+            left: 5px;
+            border-bottom: 3px solid #1E792C;
+            border-left: 3px solid #1E792C;
+        }
+        
+        .corner-br {
+            bottom: 5px;
+            right: 5px;
+            border-bottom: 3px solid #1E792C;
+            border-right: 3px solid #1E792C;
+        }
+        
+        h1 {
+            color: #FFD700;
+            text-align: center;
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.7);
+            font-weight: 700;
+            letter-spacing: 1px;
+            font-family: 'Mountains of Christmas', cursive;
+        }
+        
+        h2 {
+            color: #FFA500;
+            text-align: center;
+            font-size: 1.4rem;
+            margin: 20px 0 10px;
+            border-bottom: 2px dashed #FF0000;
+            padding-bottom: 5px;
+            font-family: 'Mountains of Christmas', cursive;
+        }
+        
+        .logo-db {
+            text-align: center;
+            margin-bottom: 15px;
+            position: relative;
+        }
+        
+        .logo-db img {
+            width: 100px;
+            height: auto;
+            max-width: 100%;
+            filter: drop-shadow(0 0 5px #FF0000);
+        }
+        
+        /* Corona navideña alrededor del logo */
+        .holly {
+            position: absolute;
+            width: 120px;
+            height: 120px;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: -1;
+            border-radius: 50%;
+            border: 3px dashed #FF0000;
+            opacity: 0.7;
+        }
+        
+        .holly::before, .holly::after {
+            content: "★";
+            position: absolute;
+            color: #FFD700;
+            font-size: 1.5rem;
+        }
+        
+        .holly::before {
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .holly::after {
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .input-group {
+            margin-bottom: 15px;
+            position: relative;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #FFD700;
+            font-weight: bold;
+            font-size: 1rem;
+        }
+        
+        input, select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #FF0000;
+            border-radius: 8px;
+            background-color: rgba(0, 0, 0, 0.7);
+            color: #FFD700;
+            font-size: 1rem;
+            transition: all 0.3s;
+            -webkit-appearance: none;
+        }
+        
+        input[readonly] {
+            background-color: rgba(0, 0, 0, 0.5);
+            color: #FFA500;
+            border-color: #1E792C;
+            cursor: not-allowed;
+        }
+        
+        input:focus, select:focus {
+            outline: none;
+            border-color: #FFD700;
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.8);
+        }
+        
+        .result-box {
+            background-color: rgba(0, 20, 10, 0.8);
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 20px;
+            border: 1px solid #FFA500;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .result-box::before {
+            content: "🎄";
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            font-size: 1.2rem;
+            opacity: 0.5;
+        }
+        
+        .result-title {
+            color: #FFD700;
+            font-size: 1.2rem;
+            margin-bottom: 12px;
+            text-align: center;
+            border-bottom: 1px solid #FFA500;
+            padding-bottom: 8px;
+            font-family: 'Mountains of Christmas', cursive;
+        }
+        
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            font-size: 1.1rem;
+        }
+        
+        .result-label {
+            color: #FFA500;
+            font-weight: bold;
+        }
+        
+        .result-value {
+            color: #FFD700;
+            font-weight: bold;
+        }
+        
+        .power-level {
+            text-align: center;
+            margin-top: 15px;
+            font-style: italic;
+            color: #FFA500;
+            font-size: 0.8rem;
+        }
+        
+        .tab-buttons {
+            display: flex;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #FF0000;
+            border-radius: 8px 8px 0 0;
+            overflow: hidden;
+        }
+        
+        .tab-btn {
+            flex: 1;
+            padding: 10px;
+            text-align: center;
+            background: linear-gradient(to bottom, #1E792C, #0F4C1A);
+            color: #FFD700;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+            font-family: 'Mountains of Christmas', cursive;
+            font-size: 1rem;
+        }
+        
+        .tab-btn.active {
+            background: linear-gradient(to bottom, #FF0000, #CC0000);
+            color: #FFFFFF;
+            box-shadow: inset 0 0 10px rgba(255, 255, 255, 0.5);
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .footer {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            text-align: center;
+            padding: 10px 0;
+            background: linear-gradient(to right, #1E792C, #FF0000, #1E792C);
+            color: #FFD700;
+            font-size: 0.9rem;
+            border-top: 2px solid #FFD700;
+            z-index: 100;
+            font-family: 'Mountains of Christmas', cursive;
+        }
+        
+        .footer p {
+            margin: 0;
+            padding: 0;
+        }
+        
+        .rules-box {
+            background-color: rgba(255, 165, 0, 0.15);
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 1px solid #FFD700;
+            position: relative;
+        }
+        
+        .rules-box::before {
+            content: "🎅";
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            font-size: 1.5rem;
+        }
+        
+        .rules-box::after {
+            content: "🦌";
+            position: absolute;
+            bottom: -10px;
+            right: -10px;
+            font-size: 1.5rem;
+        }
+        
+        .rule-item {
+            margin-bottom: 5px;
+            color: #FFD700;
+            font-size: 0.85rem;
+        }
+        
+        .fixed-value {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            position: relative;
+        }
+        
+        .fixed-value label {
+            margin-bottom: 0;
+            margin-right: 10px;
+            flex-shrink: 0;
+        }
+        
+        .fixed-value-display {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #FFD700;
+            border-radius: 8px;
+            background: linear-gradient(to right, #1E792C, #0F4C1A);
+            color: #FFFFFF;
+            font-size: 1rem;
+            font-weight: bold;
+            text-align: center;
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+        }
+        
+        /* Efecto de luces parpadeantes */
+        .lights {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            animation: blink 1.5s infinite alternate;
+            z-index: 0;
+            pointer-events: none;
+        }
+        
+        @keyframes blink {
+            0% { opacity: 0.3; }
+            100% { opacity: 1; }
+        }
+        
+        @media (max-width: 480px) {
+            body {
+                padding: 10px;
+                align-items: flex-start;
+                padding-bottom: 40px;
+            }
+            
+            .container {
+                padding: 15px;
+            }
+            
+            h1 {
+                font-size: 1.5rem;
+            }
+            
+            h2 {
+                font-size: 1.2rem;
+            }
+            
+            .logo-db img {
+                width: 80px;
+            }
+            
+            .holly {
+                width: 100px;
+                height: 100px;
+            }
+            
+            input, select {
+                padding: 10px 12px;
+                font-size: 0.9rem;
+            }
+            
+            .tab-btn {
+                padding: 8px;
+                font-size: 0.9rem;
+            }
+            
+            .footer {
+                font-size: 0.8rem;
+                padding: 8px 0;
+            }
+            
+            .rules-box {
+                padding: 10px;
+            }
+            
+            .rule-item {
+                font-size: 0.8rem;
+            }
+            
+            .fixed-value-display {
+                padding: 10px 12px;
+                font-size: 0.9rem;
+            }
+            
+            .result-item {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Guirnalda navideña -->
+    <div class="garland"></div>
+    
+    <!-- Copos de nieve -->
+    <div id="snowflakes-container"></div>
+    
+    <!-- Luces navideñas -->
+    <div id="lights-container"></div>
+    
+    <div class="container">
+        <!-- Adornos de esquina -->
+        <div class="corner-decoration corner-tl"></div>
+        <div class="corner-decoration corner-tr"></div>
+        <div class="corner-decoration corner-bl"></div>
+        <div class="corner-decoration corner-br"></div>
+        
+        <div class="logo-db">
+            <div class="holly"></div>
+            <img src="https://i.ibb.co/V0D1J9Xc/YOSHI-STORE-01.png" alt="Yoshi Store Logo">
+        </div>
+        
+        <h1>🎄 YOSHI STORE 🎄</h1>
+        <h2 style="color: #FF0000; font-size: 1.3rem;">¡Feliz Navidad!</h2>
+        
+        <div class="tab-buttons">
+            <button class="tab-btn active" data-tab="precios">🎁 CÁLCULO DE PRECIOS</button>
+            <button class="tab-btn" data-tab="envios">🚚 CÁLCULO DE ENVÍOS</button>
+        </div>
+        
+        <!-- Pestaña de Cálculo de Precios -->
+        <div id="precios-tab" class="tab-content active">
+            <h2>🎄 CÁLCULO DE PRECIOS 🎄</h2>
+        
+            
+            <div class="input-group">
+                <label for="precio-base">PRECIO BASE (USD)</label>
+                <input type="number" id="precio-base" placeholder="Ej: 7.20" step="0.01" min="0" inputmode="decimal">
+            </div>
+            
+            <div class="fixed-value">
+                <label for="tipo-cambio-precios">TIPO DE CAMBIO (USD)</label>
+                <div class="fixed-value-display" id="tipo-cambio-display-precios">3.48</div>
+                <input type="hidden" id="tipo-cambio-precios" value="3.48">
+            </div>
+            
+            <div class="result-box">
+                <div class="result-title">🎁 RESULTADOS 🎁</div>
+                
+                <!-- SOLO SE MUESTRA PRECIO FINAL PEN -->
+                <div class="result-item">
+                    <span class="result-label">Precio Final PEN:</span>
+                    <span class="result-value" id="resultado-pen">0.00</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Pestaña de Cálculo de Envíos -->
+        <div id="envios-tab" class="tab-content">
+            <h2>🚚 CÁLCULO DE ENVÍOS 🚚</h2>
+      
+            
+            <div class="input-group">
+                <label for="valor-compra">VALOR DE COMPRA (JPY)</label>
+                <input type="number" id="valor-compra" min="0" step="100" placeholder="Ej: 8500">
+            </div>
+            
+            <div class="input-group">
+                <label for="peso">PESO (Kg)</label>
+                <input type="number" id="peso" min="1" max="15" step="1" placeholder="1 a 15 kg">
+            </div>
+            
+            <div class="input-group">
+                <label for="tipo-envio">TIPO DE ENVÍO</label>
+                <select id="tipo-envio">
+                    <option value="aereo-small" selected>Aéreo/Small (5-10 días)</option>
+                    <option value="aereo-normal">Aéreo/Normal (5-10 días)</option>
+                    <option value="maritimo">Marítimo (70-120 días)</option>
+                </select>
+            </div>
+            
+            <div class="fixed-value">
+                <label for="tipo-cambio-envios">TIPO DE CAMBIO (USD → PEN)</label>
+                <div class="fixed-value-display" id="tipo-cambio-display-envios">3.48</div>
+                <input type="hidden" id="tipo-cambio-envios" value="3.48">
+            </div>
+            
+            <div class="result-box">
+                <div class="result-title">📦 RESULTADOS 📦</div>
+                
+                <div class="result-item">
+                    <span class="result-label">Costo total envío (USD):</span>
+                    <span class="result-value" id="costo-envio-usd">0.00</span>
+                </div>
+                
+                <div class="result-item">
+                    <span class="result-label">Costo total envío (PEN):</span>
+                    <span class="result-value" id="costo-envio-pen">0.00</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="power-level">
+            ¡Yoshi Store te desea Felices Fiestas! 🎅🎄
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>By Luis Angel @2025🎄</p>
+    </div>
+
+    <script>
+        // Tabla de precios de envío (NO MODIFICAR)
+        const preciosEnvio = {
+            'aereo-small': { 1: 28.69, 2: 48.69 },
+            'aereo-normal': {
+                1: 37.92, 2: 58.69, 3: 79.46, 4: 100.23, 5: 121.00,
+                6: 141.77, 7: 162.54, 8: 183.31, 9: 204.08, 10: 224.85,
+                11: 238.69, 12: 252.54, 13: 266.38, 14: 280.23, 15: 294.08
+            },
+            'maritimo': {
+                1: 23.69, 2: 29.08, 3: 34.46, 4: 39.85, 5: 45.23,
+                6: 50.62, 7: 56.00, 8: 61.38, 9: 66.77, 10: 72.15,
+                11: 76.77, 12: 81.38, 13: 86.00, 14: 90.62, 15: 95.23
+            }
+        };
+
+        // VALOR FIJO DEL TIPO DE CAMBIO - NO MODIFICABLE
+        const TIPO_CAMBIO_FIJO = 3.48;
+
+        // Función para calcular comisiones según las NUEVAS reglas
+        function calcularComisiones(precioBase) {
+            let comisionPorcentaje = 0;
+            let comisionFija = 0;
+            let reglaAplicada = "";
+            
+            // REGLA 1: ≤ 5.5 USD ⇒ comisión por compra 2.5 USD (NO tiene 12%)
+            if (precioBase <= 5.5) {
+                comisionFija = 2.5;
+                comisionPorcentaje = 0;
+                reglaAplicada = "≤ 5.5 USD ⇒ comisión fija 2.5 USD (sin 12%)";
+            }
+            // NUEVA REGLA: De 5.5 USD hasta 15 USD ⇒ 12% + 3.6 USD
+            else if (precioBase > 5.5 && precioBase <= 15) {
+                comisionPorcentaje = precioBase * 0.12;
+                comisionFija = 3.6;
+                reglaAplicada = "De 5.5 a 15 USD ⇒ 12% + 3.6 USD";
+            }
+            // NUEVA REGLA: De 15 USD hasta 34 USD ⇒ 12% + 3.8 USD
+            else if (precioBase > 15 && precioBase < 35) {
+                comisionPorcentaje = precioBase * 0.12;
+                comisionFija = 3.8;
+                reglaAplicada = "De 15 a 34 USD ⇒ 12% + 3.8 USD";
+            }
+            // REGLA 3: De 35 a 70 USD ⇒ 12% de transacción + comisión fija 5 USD
+            else if (precioBase >= 35 && precioBase <= 70) {
+                comisionPorcentaje = precioBase * 0.12;
+                comisionFija = 5;
+                reglaAplicada = "De 35 a 70 USD ⇒ 12% + 5 USD";
+            }
+            // REGLA 4: > 70 USD ⇒ 12% de transacción + comisión fija 9 USD
+            else if (precioBase > 70) {
+                comisionPorcentaje = precioBase * 0.12;
+                comisionFija = 9;
+                reglaAplicada = "> 70 USD ⇒ 12% + 9 USD";
+            }
+            
+            const comisionTotal = comisionPorcentaje + comisionFija;
+            
+            return { 
+                comisionPorcentaje, 
+                comisionFija, 
+                comisionTotal,
+                reglaAplicada
+            };
+        }
+        
+        // ===== Cálculo de precios (NUEVAS reglas) =====
+        function calcularPrecio() {
+            const precioBaseInput = document.getElementById('precio-base').value;
+            
+            if (!precioBaseInput) {
+                document.getElementById('resultado-pen').textContent = "0.00";
+                return;
+            }
+            
+            try {
+                const precioBase = parseFloat(precioBaseInput);
+                const tipoCambio = TIPO_CAMBIO_FIJO;
+                
+                if (isNaN(precioBase)) throw new Error("Valor inválido");
+                if (precioBase < 0) throw new Error("El precio no puede ser negativo");
+                
+                // Calcular comisiones según las NUEVAS reglas
+                const { comisionTotal } = calcularComisiones(precioBase);
+                
+                // Calcular precio final
+                const precioFinalUSD = precioBase + comisionTotal;
+                const precioPEN = precioFinalUSD * tipoCambio;
+                
+                // Mostrar solo PEN (NO SE MUESTRA USD)
+                document.getElementById('resultado-pen').textContent = precioPEN.toFixed(2);
+                
+                // Efecto navideño al calcular
+                crearEfectoNavidad();
+                
+            } catch (error) {
+                document.getElementById('resultado-pen').textContent = "0.00";
+            }
+        }
+        
+        // ===== Cálculo de envíos =====
+        function calcularEnvio() {
+            const valorCompraInput = document.getElementById('valor-compra').value;
+            const pesoInput = document.getElementById('peso').value;
+            const tipoEnvioInput = document.getElementById('tipo-envio').value;
+            
+            if (!pesoInput || !valorCompraInput) {
+                document.getElementById('costo-envio-usd').textContent = "0.00";
+                document.getElementById('costo-envio-pen').textContent = "0.00";
+                return;
+            }
+            
+            try {
+                const valorCompra = parseInt(valorCompraInput);
+                const peso = parseInt(pesoInput);
+                const tipoCambio = TIPO_CAMBIO_FIJO;
+                
+                if (isNaN(valorCompra) || isNaN(peso)) throw new Error("Valores inválidos");
+                if (peso < 1 || peso > 15) throw new Error("El peso debe estar entre 1 y 15 kg");
+                if (valorCompra < 0) throw new Error("El valor de compra no puede ser negativo");
+                
+                // Calcular tarifa base según valor de compra
+                let tarifaBaseUSD = 0;
+                
+                if (valorCompra >= 10000) {
+                    tarifaBaseUSD = 9;
+                } else {
+                    tarifaBaseUSD = 5;
+                }
+                
+                // Obtener costo por peso
+                const precioPorKg = preciosEnvio[tipoEnvioInput][peso];
+                if (precioPorKg === undefined) throw new Error("No hay precio disponible para este peso y tipo de envío");
+                
+                const costoTotalUSD = tarifaBaseUSD + precioPorKg;
+                const costoTotalPEN = costoTotalUSD * tipoCambio;
+                
+                // Mostrar resultados
+                document.getElementById('costo-envio-usd').textContent = costoTotalUSD.toFixed(2);
+                document.getElementById('costo-envio-pen').textContent = costoTotalPEN.toFixed(2);
+                
+                // Efecto navideño al calcular
+                crearEfectoNavidad();
+                
+            } catch (error) {
+                document.getElementById('costo-envio-usd').textContent = "0.00";
+                document.getElementById('costo-envio-pen').textContent = "0.00";
+            }
+        }
+        
+        // Funcionalidad de pestañas
+        function setupTabs() {
+            const tabBtns = document.querySelectorAll('.tab-btn');
+            const tabContents = document.querySelectorAll('.tab-content');
+            
+            tabBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    tabBtns.forEach(b => b.classList.remove('active'));
+                    tabContents.forEach(c => c.classList.remove('active'));
+                    btn.classList.add('active');
+                    const tabId = btn.getAttribute('data-tab') + '-tab';
+                    document.getElementById(tabId).classList.add('active');
+                    
+                    // Efecto navideño al cambiar pestaña
+                    crearEfectoNavidad();
+                    
+                    if (tabId === 'precios-tab') { calcularPrecio(); } 
+                    else { calcularEnvio(); }
+                });
+            });
+        }
+        
+        // Configurar event listeners para cálculo automático
+        function setupAutoCalculation() {
+            // Precios
+            document.getElementById('precio-base').addEventListener('input', calcularPrecio);
+            
+            // Envíos
+            document.getElementById('valor-compra').addEventListener('input', calcularEnvio);
+            document.getElementById('peso').addEventListener('input', calcularEnvio);
+            document.getElementById('tipo-envio').addEventListener('change', calcularEnvio);
+        }
+        
+        // Crear copos de nieve
+        function crearCoposNieve() {
+            const snowflakesContainer = document.getElementById('snowflakes-container');
+            const snowflakeCount = 50;
+            
+            for (let i = 0; i < snowflakeCount; i++) {
+                const snowflake = document.createElement('div');
+                snowflake.classList.add('snowflake');
+                snowflake.innerHTML = '❄';
+                
+                // Posición aleatoria
+                const left = Math.random() * 100;
+                const size = Math.random() * 15 + 5;
+                const duration = Math.random() * 10 + 10;
+                const delay = Math.random() * 5;
+                
+                snowflake.style.left = `${left}%`;
+                snowflake.style.fontSize = `${size}px`;
+                snowflake.style.animationDuration = `${duration}s`;
+                snowflake.style.animationDelay = `${delay}s`;
+                
+                snowflakesContainer.appendChild(snowflake);
+            }
+        }
+        
+        // Crear luces navideñas parpadeantes
+        function crearLucesNavidenas() {
+            const lightsContainer = document.getElementById('lights-container');
+            const lightCount = 30;
+            const colors = ['#FF0000', '#1E792C', '#FFD700', '#FFFFFF', '#87CEEB'];
+            
+            for (let i = 0; i < lightCount; i++) {
+                const light = document.createElement('div');
+                light.classList.add('lights');
+                
+                // Posición aleatoria
+                const left = Math.random() * 100;
+                const top = Math.random() * 100;
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                const size = Math.random() * 10 + 5;
+                const duration = Math.random() * 2 + 0.5;
+                const delay = Math.random() * 3;
+                
+                light.style.left = `${left}%`;
+                light.style.top = `${top}%`;
+                light.style.backgroundColor = color;
+                light.style.width = `${size}px`;
+                light.style.height = `${size}px`;
+                light.style.animationDuration = `${duration}s`;
+                light.style.animationDelay = `${delay}s`;
+                
+                lightsContainer.appendChild(light);
+            }
+        }
+        
+        // Efecto navideño especial al calcular
+        function crearEfectoNavidad() {
+            // Crear un efecto visual momentáneo
+            const container = document.querySelector('.container');
+            container.style.boxShadow = '0 0 40px #FF0000';
+            
+            setTimeout(() => {
+                container.style.boxShadow = '0 0 30px rgba(255, 0, 0, 0.7)';
+            }, 300);
+            
+            // Añadir un copo de nieve extra
+            const snowflakesContainer = document.getElementById('snowflakes-container');
+            const snowflake = document.createElement('div');
+            snowflake.classList.add('snowflake');
+            snowflake.innerHTML = Math.random() > 0.5 ? '❄' : '🎄';
+            snowflake.style.left = `${Math.random() * 100}%`;
+            snowflake.style.fontSize = `${Math.random() * 15 + 10}px`;
+            snowflake.style.animationDuration = `${Math.random() * 5 + 5}s`;
+            
+            snowflakesContainer.appendChild(snowflake);
+            
+            // Remover después de que termine la animación
+            setTimeout(() => {
+                if (snowflake.parentNode) {
+                    snowflake.parentNode.removeChild(snowflake);
+                }
+            }, 10000);
+        }
+        
+        // Prevenir recarga de página al presionar Enter
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+            }
+        });
+        
+        // Inicializar
+        window.addEventListener('DOMContentLoaded', function() {
+            setupTabs();
+            setupAutoCalculation();
+            calcularPrecio();
+            calcularEnvio();
+            crearCoposNieve();
+            crearLucesNavidenas();
+            
+            // Efecto de inicio navideño
+            setTimeout(() => {
+                crearEfectoNavidad();
+            }, 500);
+        });
+        
+    </script>
+</body>
+</html>
